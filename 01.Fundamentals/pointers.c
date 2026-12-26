@@ -2,11 +2,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// Function declaration (prototype)
+void modifyValue(int *ptr);
+
 int main()
 {
-    // 1. Basic pointer declaration and initialization
-    // A pointer stores the memory address of a variable.
-
+    // 1. Basic pointer
     int num = 10;
     int *ptr = &num;
 
@@ -17,19 +18,14 @@ int main()
     printf("Value using pointer: %d\n", *ptr);
 
 
-    // 2. Modifying a variable using a pointer
-    // Dereferencing allows us to change the original value.
-
-    printf("\n2. MODIFYING VALUE USING POINTER\n");
+    // 2. Modifying a value using a pointer
+    printf("\n2. MODIFYING VALUE\n");
 
     *ptr = 50;
-
-    printf("Updated value of num: %d\n", num);
+    printf("Updated value: %d\n", num);
 
 
     // 3. Pointer arithmetic
-    // Adding 1 moves the pointer to the next array element.
-
     printf("\n3. POINTER ARITHMETIC\n");
 
     int arr[] = {10, 20, 30, 40, 50};
@@ -43,8 +39,6 @@ int main()
 
 
     // 4. Pointer to pointer
-    // A pointer to pointer stores the address of another pointer.
-
     printf("\n4. POINTER TO POINTER\n");
 
     int value = 100;
@@ -57,9 +51,6 @@ int main()
 
 
     // 5. Pointers and functions
-    // Passing an address allows a function to modify
-    // the original variable.
-
     printf("\n5. POINTERS AND FUNCTIONS\n");
 
     int x = 20;
@@ -71,9 +62,7 @@ int main()
     printf("After function call: %d\n", x);
 
 
-    // 6. Dynamic memory allocation using malloc
-    // malloc allocates memory during program execution.
-
+    // 6. Dynamic memory allocation
     printf("\n6. DYNAMIC MEMORY ALLOCATION\n");
 
     int *dynamicArray = malloc(3 * sizeof(int));
@@ -95,9 +84,7 @@ int main()
     printf("\n");
 
 
-    // 7. Freeing dynamically allocated memory
-    // free releases the allocated memory.
-
+    // 7. Free allocated memory
     free(dynamicArray);
     dynamicArray = NULL;
 
@@ -107,8 +94,7 @@ int main()
 }
 
 
-// Function to modify a variable using its address.
-
+// Function definition
 void modifyValue(int *ptr)
 {
     *ptr = 200;
